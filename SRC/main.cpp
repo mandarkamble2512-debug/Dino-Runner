@@ -4,19 +4,20 @@
 #include <SFML/Window/Mouse.hpp>
 #include <cstdlib>
 #include <ctime>
+#include "Using.hpp"
+#include "StructsEnumsClasses.hpp"
 
-using sf::RenderWindow;
-using sf::VideoMode;
-using sf::Vector2i;
-using sf::Event;
-using sf::Color;
-using std::srand;
-using std::time;
+void MainGame (Dino& dino, Platform& platform)
+{
+
+}
 
 int main()
 {
     srand(time(NULL));
     RenderWindow window(VideoMode(1080, 720), "Dino-Runner");
+    Dino dino;
+    Platform platform;
     while (window.isOpen())
     {
         Event event;
@@ -28,6 +29,7 @@ int main()
             }
         }
         window.clear(Color::Black);
+        MainGame(dino, platform);
         window.display();
     }
     return 0;

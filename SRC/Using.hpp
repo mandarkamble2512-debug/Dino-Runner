@@ -1,0 +1,22 @@
+#pragma once
+#include <SFML/Graphics.hpp>
+#include <SFML/Graphics/RectangleShape.hpp>
+#include <SFML/Graphics/Texture.hpp>
+#include <SFML/System/Time.hpp>
+#include <SFML/System/Vector2.hpp>
+#include <SFML/Window/Mouse.hpp>
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using sf::RenderWindow;
+using sf::VideoMode;
+using sf::Vector2i;
+using sf::Vector2f;
+using sf::RectangleShape;
+using sf::Event;
+using sf::Color;
+using sf::Texture;
+using std::srand;
+using std::time;
+using std::cout;
