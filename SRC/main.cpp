@@ -9,7 +9,7 @@
 
 void MainGame (Dino& dino, Platform& platform)
 {
-
+    platform.LoadAllTextures(); 
 }
 
 int main()
