@@ -23,6 +23,15 @@ struct Platform
     RectangleShape GrassRectangle;
     RectangleShape DirtRectangle;
 
+    Platform ()
+    {
+        GrassRectangle.setSize(Vector2f(32, 32));
+        GrassRectangle.setOrigin(Vector2f(16,16));
+
+        DirtRectangle.setSize(Vector2f(32, 32));
+        DirtRectangle.setOrigin(Vector2f(16, 16));
+    }
+
     void LoadGrassTextureAndSetIt ()
     {
         if (!HasGrassTextureLoaded)
@@ -57,6 +66,43 @@ struct Platform
             }
         }
         return;
+    }
+
+    void DrawGround (RenderWindow& window)
+    {
+        for (short i = 0; i < 3; i++) // for Dirt
+        {
+            if (i == 0) 
+            {
+                for (short j = 16; j < 1088 ; j += 32 ) 
+                {
+                    DirtRectangle.setPosition(Vector2f(j ,704));
+                    window.draw(DirtRectangle);
+                }
+            }
+            if (i == 1) 
+            {
+                for (short j = 16; j < 1088 ; j += 32 ) 
+                {
+                    DirtRectangle.setPosition(Vector2f(j ,672));
+                    window.draw(DirtRectangle);
+                }
+            }
+            if (i == 2) 
+            {
+                for (short j = 16; j < 1088 ; j += 32 ) 
+                {
+                    DirtRectangle.setPosition(Vector2f(j ,640));
+                    window.draw(DirtRectangle);
+                }
+            }
+        }
+
+        for (short i = 16; i < 1088; i += 32) // for grass
+        {
+            GrassRectangle.setPosition(Vector2f(i, 608));
+            window.draw(GrassRectangle);
+        }
     }
 
     void LoadAllTextures ()

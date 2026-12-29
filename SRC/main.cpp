@@ -7,9 +7,10 @@
 #include "Using.hpp"
 #include "StructsEnumsClasses.hpp"
 
-void MainGame (Dino& dino, Platform& platform)
+void MainGame (RenderWindow& window,Dino& dino, Platform& platform)
 {
     platform.LoadAllTextures(); 
+    platform.DrawGround(window);
 }
 
 int main()
@@ -29,7 +30,7 @@ int main()
             }
         }
         window.clear(Color::Black);
-        MainGame(dino, platform);
+        MainGame(window, dino, platform);
         window.display();
     }
     return 0;
